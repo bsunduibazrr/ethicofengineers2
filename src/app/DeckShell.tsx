@@ -39,6 +39,14 @@ export default function DeckShell({
   const [isBusy, setIsBusy] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
+  // URL дахь #13 нь хэрэглэгчид харагддаг 13-р слайд гэсэн утгатай.
+  useEffect(() => {
+    const match = window.location.hash.match(/^#(\d+)$/);
+    if (!match) return;
+    const slideNumber = Number(match[1]);
+    if (slideNumber >= 1 && slideNumber <= count) setIndex(slideNumber - 1);
+  }, [count]);
+
   const curtainRef = useRef<HTMLDivElement>(null);
   const curtainCountRef = useRef<HTMLDivElement>(null);
   const curtainNameRef = useRef<HTMLDivElement>(null);
@@ -181,6 +189,7 @@ export default function DeckShell({
     if (progressRef.current) {
       progressRef.current.style.transform = `scaleX(${index / (count - 1)})`;
     }
+    window.history.replaceState(null, "", `#${index + 1}`);
   }, [index, count]);
 
   useEffect(() => {
